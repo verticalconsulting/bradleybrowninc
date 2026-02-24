@@ -33,6 +33,15 @@ const Footer = ({ siteMetadata }) => {
     { img: MSContractor, alt: "Mississippi State Board of Contractors" },
     { img: Licensed, alt: "Licensed & Insured" },
   ]
+
+  // Track phone call conversions
+  const trackPhoneClick = () => {
+    if (typeof window !== "undefined" && typeof window.gtag !== "undefined") {
+      window.gtag("event", "conversion", {
+        send_to: "AW-17864041271/CKLvCOWk3_IbELfGnsZC",
+      })
+    }
+  }
   return (
     <footer>
       <section className="footer-wrapper">
@@ -160,13 +169,27 @@ const Footer = ({ siteMetadata }) => {
               </h4>
               <ul className="list-unstyled">
                 <li className="my-2">
-                  <List2 svg={<Smartphone />} value={contact.mobile} />
+                  <a
+                    href={`tel:${contact.mobile}`}
+                    onClick={trackPhoneClick}
+                    className="footer-link"
+                  >
+                    <List2 svg={<Smartphone />} value={contact.mobile} />
+                  </a>
                 </li>
                 <li className="my-2">
-                  <List2 svg={<Telephone />} value={contact.telephone} />
+                  <a
+                    href={`tel:${contact.telephone}`}
+                    onClick={trackPhoneClick}
+                    className="footer-link"
+                  >
+                    <List2 svg={<Telephone />} value={contact.telephone} />
+                  </a>
                 </li>
                 <li className="my-2">
-                  <List2 svg={<Mail />} value={email} />
+                  <a href={`mailto:${email}`} className="footer-link">
+                    <List2 svg={<Mail />} value={email} />
+                  </a>
                 </li>
                 <li className="my-2">
                   <List2 svg={<Pin />} value={address} />

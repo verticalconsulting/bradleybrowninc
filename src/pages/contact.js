@@ -42,6 +42,15 @@ const ContactPage = () => {
 
   const { title, email, social, contact, address, serviceAreas, map } =
     data.site.siteMetadata
+
+  // Track phone call conversions
+  const trackPhoneClick = () => {
+    if (typeof window !== "undefined" && typeof window.gtag !== "undefined") {
+      window.gtag("event", "conversion", {
+        send_to: "AW-17864041271/CKLvCOWk3_IbELfGnsZC",
+      })
+    }
+  }
   return (
     <section id="contact">
       <PageHeader title="Contact" />
@@ -195,6 +204,7 @@ const ContactPage = () => {
                   <Row className="ml-0">
                     <a
                       href={`tel:${contact.telephone.replace(/\D/g, "")}`}
+                      onClick={trackPhoneClick}
                       className="text-dark text-decoration-none"
                     >
                       <Telephone className="fill-svg fill-color" />{" "}
@@ -209,6 +219,7 @@ const ContactPage = () => {
                   <Row className="ml-0">
                     <a
                       href={`tel:${contact.mobile.replace(/\D/g, "")}`}
+                      onClick={trackPhoneClick}
                       className="text-dark text-decoration-none"
                     >
                       <Smartphone className="stroke-svg stroke-color" />{" "}
