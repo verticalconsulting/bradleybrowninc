@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Keep internal/admin app routes out of search indexes
+Disallow: /AccountSettings
+Disallow: /CRM
+Disallow: /TikTokSync
+
+Sitemap: https://custom-home-builder.bradleybrowninc.com/sitemap.xml
