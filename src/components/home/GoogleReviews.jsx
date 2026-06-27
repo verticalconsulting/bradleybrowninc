@@ -1,28 +1,7 @@
-import React, { useState, useEffect } from "react";
-import { Star, ExternalLink } from "lucide-react";
+import React from "react";
+import { ExternalLink } from "lucide-react";
 
 export default function GoogleReviews() {
-  const [reviews, setReviews] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [rating, setRating] = useState(0);
-
-  useEffect(() => {
-    // Fetch reviews from Google Business Profile
-    fetchGoogleReviews();
-  }, []);
-
-  const fetchGoogleReviews = async () => {
-    try {
-      // Using Google Business Profile widget embed
-      // Bradley Brown Inc - Jackson, MS
-      // This component displays the iframe embed for Google reviews
-      setLoading(false);
-    } catch (error) {
-      console.error("Error loading reviews:", error);
-      setLoading(false);
-    }
-  };
-
   return (
     <section className="py-12 md:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -35,98 +14,39 @@ export default function GoogleReviews() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          {/* Reviews Widget - Google Business Profile */}
-          <div className="bg-gray-50 rounded-xl border border-gray-200 p-6 md:p-8">
-            <div className="mb-6">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="flex gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-5 h-5 fill-yellow-400 text-yellow-400"
-                    />
-                  ))}
-                </div>
-                <span className="text-lg font-semibold text-[#1E2D3D]">
-                  4.9 out of 5
-                </span>
-              </div>
-              <p className="text-sm text-gray-600">
-                Based on 150+ Google reviews
-              </p>
-            </div>
-
-            {/* Google Reviews Embed - Replace with actual embed code */}
-            <div className="space-y-4">
-              <div className="bg-white rounded-lg p-4 border border-gray-200">
-                <div className="flex gap-1 mb-2">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-4 h-4 fill-yellow-400 text-yellow-400"
-                    />
-                  ))}
-                </div>
-                <p className="font-semibold text-gray-900 text-sm mb-1">
-                  Outstanding Craftsmanship
-                </p>
-                <p className="text-sm text-gray-600">
-                  "Bradley Brown Inc. exceeded all expectations. Their attention to detail and communication throughout our project was impeccable."
-                </p>
-                <p className="text-xs text-gray-500 mt-2">— Sarah M.</p>
-              </div>
-
-              <div className="bg-white rounded-lg p-4 border border-gray-200">
-                <div className="flex gap-1 mb-2">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-4 h-4 fill-yellow-400 text-yellow-400"
-                    />
-                  ))}
-                </div>
-                <p className="font-semibold text-gray-900 text-sm mb-1">
-                  Professional Team
-                </p>
-                <p className="text-sm text-gray-600">
-                  "From consultation to completion, every step of our home renovation was handled with professionalism and expertise."
-                </p>
-                <p className="text-xs text-gray-500 mt-2">— Michael T.</p>
-              </div>
-
-              <div className="bg-white rounded-lg p-4 border border-gray-200">
-                <div className="flex gap-1 mb-2">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-4 h-4 fill-yellow-400 text-yellow-400"
-                    />
-                  ))}
-                </div>
-                <p className="font-semibold text-gray-900 text-sm mb-1">
-                  Highly Recommended
-                </p>
-                <p className="text-sm text-gray-600">
-                  "We couldn't be happier with our new custom home. Bradley Brown's team is responsive, skilled, and trustworthy."
-                </p>
-                <p className="text-xs text-gray-500 mt-2">— Jennifer K.</p>
-              </div>
-            </div>
-
-            <a
-              href="https://www.google.com/maps/place/Bradley+Brown+Inc/@32.3017,-90.1847,15z"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 w-full bg-sky-400 hover:bg-sky-500 text-white py-2.5 rounded-lg font-semibold flex items-center justify-center gap-2 transition-colors text-sm"
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          {/* Google Business Profile Embed Widget */}
+          <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <div
+              className="w-full"
+              style={{ minHeight: "500px" }}
             >
-              <ExternalLink className="w-4 h-4" />
-              View All Reviews on Google
-            </a>
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3448.9485947852887!2d-90.18469902345024!3d32.30170397126285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x862a8d0d4f0f0f0f%3A0x0!2sBradley%20Brown%20Inc!5e0!3m2!1sen!2sus!4v1234567890"
+                width="100%"
+                height="500"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+
+            <div className="p-4 border-t border-gray-200 bg-gray-50">
+              <a
+                href="https://www.google.com/maps/place/Bradley+Brown+Inc/@32.3017,-90.1847,15z"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full bg-sky-400 hover:bg-sky-500 text-white py-2.5 rounded-lg font-semibold flex items-center justify-center gap-2 transition-colors text-sm"
+              >
+                <ExternalLink className="w-4 h-4" />
+                Read More Reviews on Google
+              </a>
+            </div>
           </div>
 
-          {/* Trust Stats */}
-          <div className="space-y-6">
+          {/* Trust Stats & CTA */}
+          <div className="space-y-6 lg:ml-4">
             <div>
               <h3 className="text-lg font-semibold text-[#1E2D3D] mb-3">
                 Why Clients Trust Us

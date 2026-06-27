@@ -60,28 +60,58 @@ Deno.serve(async (req) => {
     const title = titleRes.choices[0].message.content.trim().replace(/^"|"$/g, '');
     const slug = slugify(title);
 
-    // Step 4: Find a relevant Unsplash image
-    const imageKeyword = topic.split(' ').slice(0, 3).join('+');
-    const image_url = `https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80`;
+    // Step 4: Generate a detailed image prompt from the topic
+    const imagePromptRes = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "system",
+          content: "You are an expert at creating detailed, visual image prompts for home improvement and remodeling projects. Create prompts that are vivid, professional, and suitable for AI image generation."
+        },
+        {
+          role: "user",
+          content: `Create a detailed image prompt for a high-quality, professional photo of: "${topic}". The image should be suitable for a home improvement blog header. Include details about lighting, style, and composition. Return only the prompt, nothing else. Keep it under 150 words.`
+        }
+      ]
+    });
 
-    // Step 5: Pick a better image via keyword
-    const imageMap = {
-      bathroom: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80",
-      kitchen: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80",
-      flooring: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80",
-      roof: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80",
-      paint: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&q=80",
-      deck: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
-      budget: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80",
-      window: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&q=80",
-      insulation: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80",
-      outdoor: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
-    };
+    const imagePrompt = imagePromptRes.choices[0].message.content.trim();
 
-    const topicLower = topic.toLowerCase();
-    let finalImage = image_url;
-    for (const [key, url] of Object.entries(imageMap)) {
-      if (topicLower.includes(key)) { finalImage = url; break; }
+    // Step 5: Generate image using DALL-E 3
+    let finalImage = "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80"; // Fallback
+
+    try {
+      const imageRes = await openai.images.generate({
+        model: "dall-e-3",
+        prompt: imagePrompt,
+        n: 1,
+        size: "1024x1024",
+        quality: "standard",
+      });
+
+      if (imageRes.data && imageRes.data.length > 0) {
+        finalImage = imageRes.data[0].url;
+      }
+    } catch (imageError) {
+      console.error("Image generation failed, using fallback:", imageError.message);
+      // If DALL-E fails, use Unsplash fallback based on keywords
+      const imageMap = {
+        bathroom: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80",
+        kitchen: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80",
+        flooring: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80",
+        roof: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80",
+        paint: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&q=80",
+        deck: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+        budget: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80",
+        window: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&q=80",
+        insulation: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80",
+        outdoor: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+      };
+
+      const topicLower = topic.toLowerCase();
+      for (const [key, url] of Object.entries(imageMap)) {
+        if (topicLower.includes(key)) { finalImage = url; break; }
+      }
     }
 
     // Save to database

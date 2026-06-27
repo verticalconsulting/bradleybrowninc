@@ -6,4 +6,4 @@ Disallow: /AccountSettings
 Disallow: /CRM
 Disallow: /TikTokSync
 
-Sitemap: https://custom-home-builder.bradleybrowninc.com/sitemap.xml
+Sitemap: https://bradleybrowninc.com/sitemap.xml
